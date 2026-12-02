@@ -1,0 +1,10 @@
+{
+  "name": "phonic",
+  "version": "1.0.2",
+  "description": "Build, test, and operate Phonic voice agents with product skills, API tools, and documentation lookup.",
+  "mcpServers": {
+    "phonic": {
+      "httpUrl": "https://mcp.phonic.ai/mcp"
+    }
+  }
+}
