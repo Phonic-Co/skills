@@ -48,6 +48,18 @@ Install the skills with the command above. Merge this entry into `.cursor/mcp.js
 
 Finish authentication from Cursor’s MCP settings; see [Cursor MCP setup](https://cursor.com/docs/mcp).
 
+### Gemini CLI
+
+Install the extension to load both the skills and Phonic MCP connection:
+
+```bash
+gemini extensions install https://github.com/Phonic-Co/skills
+```
+
+Start a new Gemini CLI session, then run `/mcp auth phonic` and complete the browser sign-in. Use `/mcp` to check the connection and `/skills list` to check the installed skills. Ask **“Help me get started with Phonic.”**
+
+To pull future updates, run `gemini extensions update phonic` and restart the session. See [Gemini CLI extensions](https://geminicli.com/docs/extensions/) for details.
+
 ### Devin
 
 In Devin Cloud, open **Customize → Plugins → Add plugin → From repository** and enter `Phonic-Co/skills`. The plugin includes the skills and Phonic MCP connection. Complete the OAuth prompt when Devin requests access to Phonic, then confirm the selected workspace before making changes.
