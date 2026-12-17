@@ -2,7 +2,7 @@
 
 Use `POST https://api.phonic.ai/v1/responses`, or the discovered MCP `create_response` tool. Read the [current API contract](https://docs.phonic.ai/api-reference/responses/create.md) before constructing requests.
 
-The endpoint is stateless: supply `system_prompt` and `input` on each request. It generates candidate responses without creating a conversation or executing the proposed tools/actions. It is experimental and may return 404 when not enabled for the workspace; explain the access requirement rather than retrying an unavailable feature.
+The endpoint is stateless: supply `system_prompt` and `input` on each request. It generates candidate responses without creating a conversation or executing the proposed tools/actions.
 
 ## Select inputs
 
