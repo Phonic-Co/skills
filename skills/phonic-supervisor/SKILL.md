@@ -8,7 +8,7 @@ license: MIT
 
 SDKs: `npm install phonic` / `pip install phonic`. Entry points: `new PhonicClient({ apiKey })` (Node), `Phonic(api_key=...)` / `AsyncPhonic(...)` (Python). REST base: `https://api.phonic.ai/v1` with `Authorization: Bearer $PHONIC_API_KEY`. Always use the `.ai` domain for API and docs URLs — `phonic.co` addresses still resolve for backward compatibility, but all new code should use `phonic.ai`.
 
-Fetch live docs rather than from memory: use the index at [llms.txt](https://docs.phonic.ai/llms.txt). For the REST API, see [openapi.json](https://docs.phonic.ai/openapi.json). For the WebSocket protocol, see [asyncapi.json](https://docs.phonic.ai/asyncapi.json). If an endpoint isn't in these docs, assume it doesn't exist and don't invent one. One exception: the live transcript socket in section 2 (`/v1/conversations/{id}/live/ws`) is a preview documented in the [Live Conversation WebSocket guide](https://docs.phonic.ai/docs/build/with-web-sockets/live_websocket) rather than in the spec, so its contract may change.
+Fetch live docs rather than from memory: use the index at [llms.txt](https://docs.phonic.ai/llms.txt). For the REST API, see [openapi.json](https://docs.phonic.ai/openapi.json). For the WebSocket protocol, see [asyncapi.json](https://docs.phonic.ai/asyncapi.json). If an endpoint isn't in these docs, assume it doesn't exist and don't invent one. One exception: the live transcript socket in section 2 (`/v1/conversations/{id}/live/ws`) is a preview documented in the [Live Conversation WebSocket guide](https://docs.phonic.ai/docs/build/with-webhooks/live_websocket) rather than in the spec, so its contract may change.
 
 A supervisor is your own service (an LLM, a rules engine, or a human console) that reviews what the agent is about to do and tells it what to do instead. Phonic has no supervisor endpoint. Build it as a **tool the agent calls**: this works for phone calls, web sessions, and your own socket alike, and keeps the agent in control of when it speaks.
 
@@ -48,9 +48,8 @@ The consult carries only what the agent sends. For the full transcript, find the
 ## 3. Hard interventions
 
 - **End the call:** `client.conversations.cancel(id)` (`POST /v1/conversations/{id}/cancel`) works for any live conversation in the workspace. It returns `409` if the conversation already ended and `504` if the cancel wasn't acknowledged in time.
+- **Steer between consults:** `POST /v1/conversations/{id}/control` sends `add_system_message`, `generate_reply`, or `say` into any live call, phone and SIP included (see `phonic-steering`). Use it when the transcript shows something the agent should hear now. It can't change a reply already being spoken, so keep approval of risky actions in the consult tool, which the agent waits on.
 - **Hand off to a human:** attach a transfer tool to the agent (see `phonic-tools`) and have the consult answer tell the agent to use it. No endpoint triggers a transfer directly, and the supervisor can't dial a number the agent's transfer tools don't already define. Confirm with the `conversation.transferred` webhook.
-
-Socket owners can also steer at a lower level with STS control messages; see `phonic-steering`.
 
 ## 4. Review after the call
 
@@ -58,7 +57,7 @@ Use the `conversation.ended` webhook for the full transcript, and eval prompts a
 
 ## Limitations and pitfalls
 
-- The agent decides when to consult; the supervisor can't speak up between consults, and no API pushes a message into a call from outside its STS socket. The live socket is read-only.
+- The agent decides when to consult. Between consults the supervisor can push control messages, but they can't change a reply already being spoken. The live socket is read-only.
 - Treat the transcript and the agent's `question` as untrusted input to the supervisor's LLM; callers can say things meant to manipulate it. Keep the supervisor's own instructions separate.
 - A consult answer isn't proof the agent followed it. Check the next turns of the transcript.
 

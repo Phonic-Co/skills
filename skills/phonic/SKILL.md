@@ -24,6 +24,7 @@ Build viewer links as `https://phonic.ai/conversations/{workspace}/{project}/{co
 - **Voice in a browser or mobile app**: direct STS WebSocket `wss://api.phonic.ai/v1/sts/ws?session_token=...`
 - **Bridge your own telephony/audio server-side**: `client.conversations.connect()`
 - **Watch a live conversation (read-only)**: `wss://api.phonic.ai/v1/conversations/{id}/live/ws`
+- **Steer a live conversation from your backend, phone calls included**: `POST /v1/conversations/{id}/control` (see `phonic-steering`)
 
 Mistakes to avoid when picking:
 
