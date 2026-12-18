@@ -1,12 +1,17 @@
 ---
 name: phonic-steering
-description: Steer a live Phonic voice conversation with system messages, tool availability, and reply controls. Use when adding app context mid-call or controlling when an agent speaks.
+description: Steer a live Phonic voice conversation (WebSocket, phone, or SIP call) with system messages, tool availability, and reply controls. Use when adding app context mid-call or controlling when an agent speaks.
 license: MIT
 ---
 
 # Steer a live Phonic conversation
 
-Read the relevant message schemas in [AsyncAPI](https://docs.phonic.ai/asyncapi.json) and the [WebSocket guide](https://docs.phonic.ai/docs/build/with-web-sockets/via-web-sockets.md). Send control messages on the active conversation's STS WebSocket or the application's SDK connection. The inbound API MCP and the read-only live monitoring socket are not substitutes for that connection.
+Send the control messages below one of two ways, with the same message bodies:
+
+- **Your app holds the conversation's STS WebSocket** (browser or SDK connection): send them on that socket. Read the message schemas in [AsyncAPI](https://docs.phonic.ai/asyncapi.json) and the [WebSocket guide](https://docs.phonic.ai/docs/build/with-web-sockets/via-web-sockets.md).
+- **Phone or SIP calls, or a backend that doesn't hold the socket:** `POST /v1/conversations/{id}/control` with a server-side API key. It returns `200` once the call applied the message, `409` if the call has ended or rejected the message (for example, an unknown tool; the call continues), and `504` on timeout, when the message may still apply, so don't retry it blindly. The [Monitor and Control Live Calls guide](https://docs.phonic.ai/docs/build/with-webhooks/monitor-and-control-calls.md) pairs it with the live transcript socket.
+
+The inbound API MCP and the read-only live monitoring socket can't send control messages.
 
 Choose the control matching the user's intent:
 
