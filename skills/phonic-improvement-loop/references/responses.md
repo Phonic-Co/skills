@@ -20,6 +20,8 @@ Minimal request:
 }
 ```
 
+To sample several candidates for the same `system_prompt` and `input`, send one request with a larger `num_responses` instead of repeating the request. Requests are [rate limited](https://docs.phonic.ai/docs/platform/rate_limits.md); on a `429`, wait before retrying.
+
 ## Tools and multiple turns
 
 Define simulated custom tools inline in `tool_definitions`, using the current Phonic schema. Referenced `tools` currently support built-ins such as transfers and `choose_not_to_respond`; do not assume a stored webhook, context, MCP, or WebSocket tool can be referenced here.
